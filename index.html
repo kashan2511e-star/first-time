@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful AI Chat Bot</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    overflow: hidden;
+}
+
+.chat-container{
+    width: 380px;
+    height: 620px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 35px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.header{
+    background: linear-gradient(90deg,#7c3aed,#06b6d4);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.chat-box{
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-box::-webkit-scrollbar{
+    width: 5px;
+}
+
+.chat-box::-webkit-scrollbar-thumb{
+    background: #888;
+    border-radius: 10px;
+}
+
+.message{
+    max-width: 75%;
+    padding: 14px 18px;
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 1.4;
+    animation: fade 0.3s ease;
+}
+
+.user{
+    align-self: flex-end;
+    background: linear-gradient(90deg,#7c3aed,#9333ea);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.bot{
+    align-self: flex-start;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border-bottom-left-radius: 5px;
+}
+
+.input-area{
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+}
+
+input{
+    flex: 1;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder{
+    color: #ddd;
+}
+
+button{
+    padding: 14px 20px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg,#7c3aed,#06b6d4);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+}
+
+@keyframes fade{
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        AI Chat Bot 🤖
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="message bot">
+            Hello 👋 I am your AI Assistant.
+        </div>
+
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="input" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+    let input = document.getElementById("input");
+    let chatBox = document.getElementById("chatBox");
+
+    if(input.value.trim() === ""){
+        return;
+    }
+
+    let userText = input.value.toLowerCase();
+
+    // USER MESSAGE
+    let userMessage = document.createElement("div");
+    userMessage.classList.add("message","user");
+    userMessage.innerText = input.value;
+
+    chatBox.appendChild(userMessage);
+
+    input.value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // BOT REPLY
+    setTimeout(()=>{
+
+        let botMessage = document.createElement("div");
+        botMessage.classList.add("message","bot");
+
+        if(userText.includes("hello") || userText.includes("hi")){
+            botMessage.innerText = "Hello 👋 Nice to meet you!";
+        }
+
+        else if(userText.includes("how are you")){
+            botMessage.innerText = "I'm fine 😄 What about you?";
+        }
+
+        else if(userText.includes("i am fine")){
+            botMessage.innerText = "Great ❤️";
+        }
+
+        else if(userText.includes("your name")){
+            botMessage.innerText = "My name is AI Bot 🤖";
+        }
+
+        else if(userText.includes("bye")){
+            botMessage.innerText = "Good Bye 👋 Have a nice day!";
+        }
+
+        else if(userText.includes("who made you")){
+            botMessage.innerText = "Kashan created me 😎";
+        }
+
+        else if(userText.includes("love")){
+            botMessage.innerText = "Love is beautiful ❤️";
+        }
+
+        else if(userText.includes("time")){
+            let now = new Date();
+            botMessage.innerText = "Current Time ⏰ : " + now.toLocaleTimeString();
+        }
+
+        else if(userText.includes("date")){
+            let now = new Date();
+            botMessage.innerText = "Today's Date 📅 : " + now.toLocaleDateString();
+        }
+
+        else if(userText.includes("joke")){
+            botMessage.innerText = "Why did the coder quit his job? Because he lost his cache 😂";
+        }
+
+        else if(userText.includes("html")){
+            botMessage.innerText = "HTML is used to make website structure 🌐";
+        }
+
+        else if(userText.includes("css")){
+            botMessage.innerText = "CSS makes websites beautiful 🎨";
+        }
+
+        else if(userText.includes("javascript")){
+            botMessage.innerText = "JavaScript adds functionality ⚡";
+        }
+
+        else if(userText.includes("php")){
+            botMessage.innerText = "PHP is mostly used for backend development 🔥";
+        }
+
+        else{
+            botMessage.innerText = "Hmm 🤔 I am still learning...";
+        }
+
+        chatBox.appendChild(botMessage);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    },500);
+
+}
+
+// ENTER KEY SUPPORT
+
+document.getElementById("input").addEventListener("keypress",function(event){
+
+    if(event.key === "Enter"){
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
